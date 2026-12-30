@@ -911,9 +911,21 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 .irow.cols-price { grid-template-columns: 2.4fr 0.8fr 0.8fr 1fr 28px; }
 .irow.cols-price.has-img { grid-template-columns: 2.4fr 0.8fr 0.8fr 1fr 0.7fr 28px; }
 .irow textarea { padding: 6px 8px; border: 1px solid var(--line); border-radius: 7px; font-size: 12px; width: 100%; resize: vertical; }
-.imgbtn { border: 1px solid var(--line); background: var(--panel); border-radius: 7px; cursor: pointer; font-size: 13px; padding: 4px 6px; }
-.imgbtn:hover { background: var(--bg-2); }
+.imgbtn { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; border: 1px dashed var(--line); background: var(--bg); border-radius: 8px; cursor: pointer; color: var(--muted); padding: 6px 10px; text-align: left; }
+.imgbtn:hover { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
+.doc-item-img-label { color: var(--muted); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.doc-item-upload-icon { width: 20px; height: 20px; flex: 0 0 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.doc-item-thumb { width: 34px; height: 34px; flex: 0 0 34px; object-fit: contain; border-radius: 4px; background: var(--panel); }
+.doc-item-image-remove { display: grid; place-items: center; flex: 0 0 24px; width: 24px; height: 24px; margin-left: -4px; padding: 0 0 2px; border: 1px solid var(--panel); border-radius: 50%; background: var(--danger); color: #fff; font: 18px/1 Arial, sans-serif; cursor: pointer; }
+.doc-item-image-remove:hover { filter: brightness(1.08); }
+.doc-item-image-remove:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .imgfile { display: none; }
+.doc-item-name-row { display: grid; grid-template-columns: minmax(0, 1fr) 36px; grid-template-rows: auto auto; column-gap: 8px; row-gap: 6px; align-items: end; min-width: 0; margin-bottom: 12px; }
+.doc-item-name-row > .field-name { display: contents; }
+.doc-item-name-row > .field-name > span:first-child { grid-column: 1; grid-row: 1; }
+.doc-item-name-control { display: contents; }
+.doc-item-name-control input { grid-column: 1; grid-row: 2; min-width: 0; width: 100%; }
+.doc-item-name-row .delrow { position: static; grid-column: 2; grid-row: 1; align-self: end; justify-self: end; flex: 0 0 36px; width: 36px; height: 36px; margin: 0 0 1px; }
 
 /* ===================== 邮件中心 ===================== */
 .mail-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }

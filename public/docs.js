@@ -260,14 +260,20 @@ function renderItems() {
     // 价格类：每个明细 2 行（产品名 + 参数）
     const head = `<div class="irow ihead cols-pri"><span>${L('description')}</span><span>${L('qty')}</span><span>${L('unit')}</span><span>${L('unitPrice')}</span><span>图片</span><span></span></div>`;
     const rows = docItems.map((it, idx) => `<div class="irow-item" data-idx="${idx}">
+      <div class="doc-item-name-row">
+        <label class="doc-item-field field-name"><span>产品名称</span><span class="doc-item-name-control"><input data-f="name" value="${esc(it.name)}" placeholder="产品名 PRODUCT"/><button class="delrow" data-idx="${idx}" type="button">×</button></span></label>
+      </div>
       <div class="irow-line cols-pri">
-        <input data-f="name" value="${esc(it.name)}" placeholder="产品名 PRODUCT"/>
         <input data-f="qty" type="number" value="${esc(it.qty)}" class="n"/>
         <input data-f="unit" value="${esc(it.unit)}"/>
         <input data-f="unitPrice" type="number" step="0.01" value="${esc(it.unitPrice)}" class="n"/>
-        <button class="imgbtn" data-idx="${idx}">${it.img ? '📷✓' : '📷'}</button>
+        <button class="imgbtn" data-idx="${idx}" type="button">
+          <span class="doc-item-img-label">产品图片</span>
+          <svg class="doc-item-upload-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" /></svg>
+          <img class="doc-item-thumb${it.img ? '' : ' hidden'}" src="${it.img ? esc(it.img) : ''}" alt="产品图片预览" />
+        </button>
+        <button class="doc-item-image-remove${it.img ? '' : ' hidden'}" data-idx="${idx}" type="button" aria-label="删除产品图片" title="删除产品图片">×</button>
         <input type="file" class="imgfile" data-idx="${idx}" accept="image/*" hidden>
-        <button class="delrow" data-idx="${idx}">×</button>
       </div>
       <textarea data-f="parameters" rows="3" placeholder="产品参数 PRODUCT PARAMETERS（如：1. Power: ...  2. Material: ...）">${esc(it.parameters)}</textarea>
     </div>`).join('');
@@ -275,13 +281,22 @@ function renderItems() {
   }
   const itemLabels = {name:'产品名称',description:'品名 / 规格',parameters:'产品参数',qty:'数量',unit:'单位',unitPrice:'单价',container:'集装箱号',pcs:'件数',pack:'包装',nw:'净重',gw:'毛重',l:'长',w:'宽',h:'高'};
   wrap.querySelectorAll('[data-f]').forEach(input => {
+    if (input.closest('.doc-item-field')) return;
     const label=document.createElement('label'); label.className='doc-item-field field-'+input.dataset.f;
     const text=document.createElement('span');text.textContent=itemLabels[input.dataset.f] || input.dataset.f;
     input.before(label);label.append(text,input);
   });
-  wrap.querySelectorAll('.imgbtn').forEach(b=>{b.title='上传产品图片';b.setAttribute('aria-label','上传产品图片');});
+  wrap.querySelectorAll('.imgbtn').forEach(b=>{b.title=b.querySelector('.doc-item-thumb:not(.hidden)')?'点击预览产品图片':'点击上传产品图片';b.setAttribute('aria-label',b.title);});
+  wrap.querySelectorAll('.doc-item-thumb').forEach(img=>img.addEventListener('click',event=>{event.stopPropagation();}));
   wrap.querySelectorAll('.delrow').forEach(b=>{b.title='删除此明细';b.setAttribute('aria-label','删除此明细');});
   wrap.querySelectorAll('.delrow').forEach((b) => (b.onclick = () => { docItems.splice(+b.dataset.idx, 1); renderItems(); renderPreview(); }));
+  wrap.querySelectorAll('.doc-item-image-remove').forEach(button => button.addEventListener('click', () => {
+    const idx = Number(button.dataset.idx), input = wrap.querySelector(`.imgfile[data-idx="${idx}"]`);
+    if (!docItems[idx]) return;
+    docItems[idx].img = '';
+    if (input) input.value = '';
+    renderItems(); renderPreview();
+  }));
   wrap.querySelectorAll('input[data-f],textarea[data-f]').forEach((inp) => (inp.oninput = () => {
     const idx = +inp.closest('.irow-item,.irow').dataset.idx;
     const f = inp.dataset.f;
@@ -292,13 +307,20 @@ function renderItems() {
   wrap.querySelectorAll('.imgbtn').forEach((b) => (b.onclick = () => {
     const idx = +b.dataset.idx;
     const fi = wrap.querySelector(`.imgfile[data-idx="${idx}"]`);
-    if (fi) fi.click();
-    if (fi) fi.onchange = () => {
+    if (docItems[idx].img) {
+      const dialog = $('#d_logo_preview_dialog'), image = $('#d_logo_preview_large');
+      image.src = docItems[idx].img;
+      dialog.showModal();
+      return;
+    }
+    if (!fi) return;
+    fi.onchange = () => {
       const file = fi.files[0]; if (!file) return;
       const rd = new FileReader();
-      rd.onload = () => { docItems[idx].img = rd.result; b.textContent = '📷✓'; renderPreview(); };
+      rd.onload = () => { docItems[idx].img = rd.result; renderItems(); renderPreview(); };
       rd.readAsDataURL(file);
     };
+    fi.click();
   }));
 }
 
