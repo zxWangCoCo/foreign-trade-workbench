@@ -455,7 +455,7 @@ function renderPreview() {
 function printDoc() {
   if (!val('d_docNo').trim()) {toast('请先填写单号');$('#d_docNo').focus();return;}
   const d = collectDoc();
-  const html = `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>${esc(d.docNo)}</title><style>${DOC_CSS}</style></head><body>${buildInner(d)}</body></html>`;
+  const html = `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>${esc(d.docNo)}</title><style>${DOC_CSS}</style></head><body><main class="doc-export" style="--ftw-doc-theme:${docThemeColor}">${buildInner(d)}</main></body></html>`;
   const w = window.open('', '_blank');
   if (!w) { toast('请允许浏览器弹出窗口以打印/另存为 PDF'); return; }
   w.document.open(); w.document.write(html); w.document.close(); w.focus();
