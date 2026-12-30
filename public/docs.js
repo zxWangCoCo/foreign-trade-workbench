@@ -56,6 +56,9 @@ let docNotesDefault = '';
 let docAfterDefault = '';
 let docLang = 'en';
 let docLogo = LS.get('logo', '');
+const DOC_DEFAULT_COLOR = '#1f3a8a';
+const savedDocColor = LS.get('docThemeColor', DOC_DEFAULT_COLOR);
+let docThemeColor = /^#[0-9a-f]{6}$/i.test(savedDocColor) ? savedDocColor : DOC_DEFAULT_COLOR;
 let docShowTotal = true;
 
 const val = (id) => (document.getElementById(id) ? document.getElementById(id).value : '');
@@ -135,11 +138,11 @@ function digitToEN(n) {
 }
 
 const DOC_CSS = `
-.doc{font-family:'Times New Roman','SimSun','宋体',serif;color:#111;font-size:12px;line-height:1.5;}
+.doc{--doc-theme:var(--ftw-doc-theme,#1f3a8a);font-family:'Times New Roman','SimSun','宋体',serif;color:#111;font-size:12px;line-height:1.5;}
 .doc-logo{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
 .doc-logo img{max-height:40px;max-width:140px;object-fit:contain;}
-.doc-header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1f3a8a;padding-bottom:8px;gap:12px;}
-.doc-title{text-align:center;font-size:22px;font-weight:800;color:#1f3a8a;letter-spacing:1px;flex:1;}
+.doc-header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--doc-theme);padding-bottom:8px;gap:12px;}
+.doc-title{text-align:center;font-size:22px;font-weight:800;color:var(--doc-theme);letter-spacing:1px;flex:1;}
 .doc-head-right{text-align:right;font-size:11px;line-height:1.5;}
 .doc-head-right b{font-size:12px;}
 .doc-parties2{display:flex;gap:24px;margin:10px 0;font-size:11px;line-height:1.55;}
@@ -149,10 +152,10 @@ const DOC_CSS = `
 .doc-parties2 .pt{font-weight:800;margin-bottom:4px;font-size:12px;letter-spacing:.5px;}
 .doc-parties2 .pname{font-weight:700;margin-bottom:3px;font-size:12px;}
 .doc-intro{text-align:left;margin:10px 0 6px;font-size:11px;font-weight:600;}
-.doc-sumtitle{text-align:center;font-size:13px;font-weight:800;margin:4px 0 8px;letter-spacing:2px;color:#1f3a8a;}
+.doc-sumtitle{text-align:center;font-size:13px;font-weight:800;margin:4px 0 8px;letter-spacing:2px;color:var(--doc-theme);}
 table.doc-items{width:100%;border-collapse:collapse;margin:6px 0;font-size:10.5px;}
 table.doc-items th,table.doc-items td{border:1px solid #999;padding:4px 5px;vertical-align:top;}
-table.doc-items th{background:#1f3a8a;color:#fff;text-align:center;font-size:10px;font-weight:700;letter-spacing:.3px;}
+table.doc-items th{background:var(--doc-theme);color:#fff;text-align:center;font-size:10px;font-weight:700;letter-spacing:.3px;}
 table.doc-items td.r,table.doc-items th.r{text-align:right;}
 table.doc-items td.c,table.doc-items th.c{text-align:center;}
 table.doc-items td.pre{white-space:pre-wrap;line-height:1.35;}
@@ -445,7 +448,9 @@ function buildInner(d) {
 
 function renderPreview() {
   updateDocNumberHint();
-  $('#d_preview').innerHTML = `<style>${DOC_CSS}</style>` + buildInner(collectDoc());
+  const preview = $('#d_preview');
+  preview.style.setProperty('--ftw-doc-theme', docThemeColor);
+  preview.innerHTML = `<style>${DOC_CSS}</style>` + buildInner(collectDoc());
 }
 function printDoc() {
   if (!val('d_docNo').trim()) {toast('请先填写单号');$('#d_docNo').focus();return;}
@@ -521,7 +526,22 @@ function initDocs() {
   $('#d_tradeTerm').value = 'FOB Shenzhen';
   $('#d_payment').value = 'T/T 50% deposit, 50% before shipment';
   $('#d_delivery').value = '35 working days after deposit';
-  $('#d_showTotal').checked = true; docShowTotal = true;
+  const themeColorPicker = $('#d_themeColor');
+  const colorSwatches = [...document.querySelectorAll('.doc-color-swatch')];
+  const updateDocThemeColor = color => {
+    if (!/^#[0-9a-f]{6}$/i.test(color)) return;
+    docThemeColor = color;
+    themeColorPicker.value = color;
+    colorSwatches.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.color.toLowerCase() === color.toLowerCase())));
+    LS.set('docThemeColor', color);
+    renderPreview();
+  };
+  updateDocThemeColor(docThemeColor);
+  colorSwatches.forEach(button => button.addEventListener('click', () => updateDocThemeColor(button.dataset.color)));
+  themeColorPicker.addEventListener('input', event => updateDocThemeColor(event.target.value));
+  themeColorPicker.addEventListener('change', event => updateDocThemeColor(event.target.value));
+  document.querySelector('input[name="d_showTotal"][value="on"]').checked = true;
+  docShowTotal = true;
   docItems = [defaultItem()];
   docNotesDefault = defaultNotes('quotation', 'en');
   docAfterDefault = defaultAfterSales('en');
@@ -556,7 +576,10 @@ function initDocs() {
     renderItems(); renderPreview();
   });
 
-  $('#d_showTotal').addEventListener('change', () => { docShowTotal = $('#d_showTotal').checked; renderPreview(); });
+  document.querySelectorAll('input[name="d_showTotal"]').forEach(input => input.addEventListener('change', () => {
+    docShowTotal = document.querySelector('input[name="d_showTotal"][value="on"]').checked;
+    renderPreview();
+  }));
 
   $('#d_addItem').addEventListener('click', () => { docItems.push(defaultItem()); renderItems(); renderPreview(); });
   $('#d_print').addEventListener('click', printDoc);
@@ -576,6 +599,10 @@ function initDocs() {
   });
 
   cs.addEventListener('change', () => { applyRate(true); renderPreview(); });
+  window.addEventListener('ftw:ratesReady', () => {
+    if (!val('d_rate')) applyRate(true);
+    renderPreview();
+  });
 
   $('#view-docs').addEventListener('input', (e) => { if (e.target.closest('#d_items')) return; renderPreview(); });
   $('#view-docs').addEventListener('change', (e) => { if (e.target.closest('#d_items')) return; renderPreview(); });
