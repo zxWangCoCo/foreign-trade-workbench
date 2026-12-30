@@ -155,8 +155,7 @@ const DOC_CSS = `
 .doc-sumtitle{text-align:center;font-size:13px;font-weight:800;margin:4px 0 8px;letter-spacing:2px;color:var(--doc-theme);}
 table.doc-items{width:100%;table-layout:fixed;border-collapse:collapse;margin:6px 0;font-size:10.5px;}
 table.doc-items.price-table th{overflow-wrap:anywhere;line-height:1.2;}
-table.doc-items.price-table th:nth-child(3),table.doc-items.price-table th:nth-child(5),table.doc-items.price-table th:nth-child(6){white-space:nowrap;overflow-wrap:normal;text-align:center;}
-table.doc-items.price-table th.sum-head{white-space:nowrap;overflow-wrap:normal;}
+table.doc-items.price-table th:nth-child(1),table.doc-items.price-table th:nth-child(3),table.doc-items.price-table th:nth-child(5),table.doc-items.price-table th:nth-child(6),table.doc-items.price-table th.sum-head{white-space:nowrap;overflow-wrap:normal;text-align:center;}
 table.doc-items th,table.doc-items td{border:1px solid #999;padding:6px 5px;vertical-align:middle;text-align:center;}
 table.doc-items th{background:var(--doc-theme);color:#fff;text-align:center;font-size:10px;font-weight:700;letter-spacing:.3px;}
 table.doc-items td.r,table.doc-items th.r{text-align:center;}
