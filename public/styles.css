@@ -868,8 +868,20 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 .delrow:hover { color: var(--danger); }
 .doc-preview { background: var(--bg-2); border-radius: 10px; padding: 16px; max-height: 82vh; overflow: auto; }
 .doc-preview .doc { background: var(--paper,#fff); padding: 22px 26px; box-shadow: var(--shadow-sm); max-width: 820px; margin: 0 auto; color: var(--night-text,#1a1a1a); }
-.doc-settings { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; border: 1px dashed var(--line); border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
-.doc-settings .field { flex: 1; min-width: 150px; }
+.doc-settings { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; border: 1px dashed var(--line); border-radius: 10px; padding: 14px 18px; margin: 12px 0; }
+.doc-setting-row { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.doc-setting-label { color: var(--muted); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.doc-setting-row > select { width: 160px; min-width: 150px; }
+.doc-logo-row { flex: 1 1 420px; }
+.doc-logo-row input[type="file"] { flex: 1 1 220px; width: auto; min-width: 180px; max-width: 320px; }
+.doc-setting-check { margin-left: auto; }
+.doc-logo-control { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 40px; }
+.doc-logo-control .logo-prev { display: block; width: 48px; height: 40px; max-width: 48px; max-height: 40px; object-fit: contain; margin: 0; }
+.doc-logo-remove { position: absolute; top: -7px; right: -7px; display: grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 1px solid var(--panel); border-radius: 50%; background: var(--danger); color: #fff; font-size: 16px; line-height: 1; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,.22); }
+.doc-logo-remove:hover { filter: brightness(1.08); }
+.doc-logo-remove:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.doc-setting-check { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; color: var(--ink); font-size: 12px; font-weight: 600; cursor: pointer; }
+.doc-setting-check input { width: auto; margin: 0; accent-color: var(--brand); }
 .logo-prev { max-height: 52px; max-width: 160px; object-fit: contain; border: 1px solid var(--line); border-radius: 6px; padding: 2px; background: var(--panel); margin-top: 6px; }
 .irow.cols-pack { grid-template-columns: 1.3fr 2fr 0.6fr 0.6fr 0.7fr 0.7fr 0.7fr 0.4fr 0.4fr 0.4fr 28px; }
 .irow.cols-price { grid-template-columns: 2.4fr 0.8fr 0.8fr 1fr 28px; }

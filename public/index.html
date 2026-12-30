@@ -1119,18 +1119,20 @@
           </div>
 
           <div class="doc-settings">
-            <div class="field"><label>语言</label>
+            <div class="doc-setting-row">
+              <label class="doc-setting-label" for="d_lang">单证语言</label>
               <select id="d_lang">
                 <option value="en">英文 English</option>
                 <option value="cn">中文</option>
                 <option value="bi">中英双语</option>
               </select>
             </div>
-            <div class="field"><label>公司Logo</label>
+            <div class="doc-setting-row doc-logo-row">
+              <label class="doc-setting-label" for="d_logo">公司图片</label>
               <input type="file" id="d_logo" accept="image/*" />
-              <img id="d_logo_preview" class="logo-prev hidden" alt="logo" />
+              <span class="doc-logo-control"><img id="d_logo_preview" class="logo-prev hidden" alt="单证公司图片预览" /><button type="button" class="doc-logo-remove hidden" id="d_logo_remove" aria-label="删除公司图片" title="删除图片">×</button></span>
             </div>
-            <div class="field check"><label><input type="checkbox" id="d_showTotal" checked /> 显示总额与汇率换算</label></div>
+            <label class="doc-setting-check"><input type="checkbox" id="d_showTotal" checked /> <span>显示总额与汇率换算</span></label>
           </div>
 
           <div class="form-grid">

@@ -484,12 +484,35 @@ function initDocs() {
   const cl = $('#d_client');
   cl.innerHTML = '<option value="">— 手动输入 —</option>' + clients.map((c) => `<option value="${esc(c.id)}" data-client-id="${esc(c.id)}">${esc(c.company)}</option>`).join('');
 
-  if (docLogo) { const p = $('#d_logo_preview'); p.src = docLogo; p.classList.remove('hidden'); }
+  const logoPreview = $('#d_logo_preview');
+  const logoRemove = $('#d_logo_remove');
+  const syncLogoControls = () => {
+    if (docLogo) {
+      logoPreview.src = docLogo;
+      logoPreview.classList.remove('hidden');
+      logoRemove.classList.remove('hidden');
+      logoPreview.parentElement.classList.remove('hidden');
+    } else {
+      logoPreview.removeAttribute('src');
+      logoPreview.classList.add('hidden');
+      logoRemove.classList.add('hidden');
+      logoPreview.parentElement.classList.add('hidden');
+    }
+  };
+  syncLogoControls();
   $('#d_logo').addEventListener('change', (e) => {
     const f = e.target.files[0]; if (!f) return;
     const rd = new FileReader();
-    rd.onload = () => { docLogo = rd.result; LS.set('logo', docLogo); const p = $('#d_logo_preview'); p.src = docLogo; p.classList.remove('hidden'); renderPreview(); };
+    rd.onload = () => { docLogo = rd.result; LS.set('logo', docLogo); syncLogoControls(); renderPreview(); };
     rd.readAsDataURL(f);
+  });
+  logoRemove.addEventListener('click', () => {
+    docLogo = '';
+    LS.set('logo', '');
+    $('#d_logo').value = '';
+    syncLogoControls();
+    renderPreview();
+    toast('公司图片已删除');
   });
 
   applyLangDefaults();
