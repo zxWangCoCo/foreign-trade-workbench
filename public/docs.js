@@ -59,7 +59,7 @@ let docLogo = LS.get('logo', '');
 const DOC_DEFAULT_COLOR = '#1f3a8a';
 const savedDocColor = LS.get('docThemeColor', DOC_DEFAULT_COLOR);
 let docThemeColor = /^#[0-9a-f]{6}$/i.test(savedDocColor) ? savedDocColor : DOC_DEFAULT_COLOR;
-let docShowTotal = true;
+let docShowTotal = false;
 
 const val = (id) => (document.getElementById(id) ? document.getElementById(id).value : '');
 const money = (n, cur) => {
@@ -411,10 +411,10 @@ function buildInner(d) {
   }
   // 明细表
   h += d.type === 'packing' ? packTable(d) : priceTable(d, cur);
-  // SAY TOTAL + Total（价格类）
-  if (d.showTotal && d.type !== 'packing') {
+  // SAY TOTAL + Total 始终显示；开关只控制人民币折算行
+  if (d.type !== 'packing') {
     let extra = '';
-    if (cur !== 'CNY' && cur !== 'RMB' && d.rate) {
+    if (d.showTotal && cur !== 'CNY' && cur !== 'RMB' && d.rate) {
       const r = total * Number(d.rate);
       extra = `<div class="doc-saytotal" style="margin-top:-4px"><span></span><span>折合 CNY：<b>¥ ${Math.round(r).toLocaleString()}</b> <span style="color:#666">(rate ${d.rate})</span></span></div>`;
     }
@@ -542,8 +542,8 @@ function initDocs() {
   colorSwatches.forEach(button => button.addEventListener('click', () => updateDocThemeColor(button.dataset.color)));
   themeColorPicker.addEventListener('input', event => updateDocThemeColor(event.target.value));
   themeColorPicker.addEventListener('change', event => updateDocThemeColor(event.target.value));
-  document.querySelector('input[name="d_showTotal"][value="on"]').checked = true;
-  docShowTotal = true;
+  document.querySelector('input[name="d_showTotal"][value="off"]').checked = true;
+  docShowTotal = false;
   docItems = [defaultItem()];
   docNotesDefault = defaultNotes('quotation', 'en');
   docAfterDefault = defaultAfterSales('en');
