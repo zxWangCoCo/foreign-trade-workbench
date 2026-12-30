@@ -153,10 +153,13 @@ const DOC_CSS = `
 .doc-parties2 .pname{font-weight:700;margin-bottom:3px;font-size:12px;}
 .doc-intro{text-align:left;margin:10px 0 6px;font-size:11px;font-weight:600;}
 .doc-sumtitle{text-align:center;font-size:13px;font-weight:800;margin:4px 0 8px;letter-spacing:2px;color:var(--doc-theme);}
-table.doc-items{width:100%;border-collapse:collapse;margin:6px 0;font-size:10.5px;}
-table.doc-items th,table.doc-items td{border:1px solid #999;padding:4px 5px;vertical-align:top;}
+table.doc-items{width:100%;table-layout:fixed;border-collapse:collapse;margin:6px 0;font-size:10.5px;}
+table.doc-items.price-table th{overflow-wrap:anywhere;line-height:1.2;}
+table.doc-items.price-table th:nth-child(3),table.doc-items.price-table th:nth-child(5),table.doc-items.price-table th:nth-child(6){white-space:nowrap;overflow-wrap:normal;text-align:center;}
+table.doc-items.price-table th.sum-head{white-space:nowrap;overflow-wrap:normal;}
+table.doc-items th,table.doc-items td{border:1px solid #999;padding:6px 5px;vertical-align:middle;text-align:center;}
 table.doc-items th{background:var(--doc-theme);color:#fff;text-align:center;font-size:10px;font-weight:700;letter-spacing:.3px;}
-table.doc-items td.r,table.doc-items th.r{text-align:right;}
+table.doc-items td.r,table.doc-items th.r{text-align:center;}
 table.doc-items td.c,table.doc-items th.c{text-align:center;}
 table.doc-items td.pre{white-space:pre-wrap;line-height:1.35;}
 table.doc-items img.doc-thumb{max-height:46px;max-width:60px;object-fit:contain;}
@@ -322,8 +325,9 @@ function collectDoc() {
 
 function priceTable(d, cur) {
   const cols = ['No.', 'PRODUCT', 'PICTURE', 'PRODUCT PARAMETERS', 'QTY/SET', 'UNIT',
-    `UNIT PRICE (${cur})`, `DISCOUNTED UNIT PRICE (${cur})`, `SUM (${cur})`];
-  const head = `<tr>${cols.map((h) => `<th>${h}</th>`).join('')}</tr>`;
+    `UNIT PRICE (${cur})`, `SUM (${cur})`];
+  const widths = ['4%', '12%', '12%', '20%', '11%', '8%', '15%', '18%'];
+  const head = `<colgroup>${widths.map(width => `<col style="width:${width}">`).join('')}</colgroup><tr>${cols.map((h, i) => `<th class="${i === cols.length - 1 ? 'sum-head' : ''}">${h}</th>`).join('')}</tr>`;
   const rows = d.items.map((it, i) => `<tr>
     <td class="c">${i + 1}</td>
     <td class="pre">${esc(it.name) || '—'}</td>
@@ -332,10 +336,9 @@ function priceTable(d, cur) {
     <td class="c">${esc(it.qty)}</td>
     <td class="c">${esc(it.unit) || ''}</td>
     <td class="r">${money(it.unitPrice, cur)}</td>
-    <td class="r">${money(it.discountedPrice, cur)}</td>
     <td class="r">${money(it.amount, cur)}</td>
   </tr>`).join('');
-  return `<table class="doc-items"><thead>${head}</thead><tbody>${rows || `<tr><td colspan="${cols.length}" class="c">—</td></tr>`}</tbody></table>`;
+  return `<table class="doc-items price-table"><thead>${head}</thead><tbody>${rows || `<tr><td colspan="${cols.length}" class="c">—</td></tr>`}</tbody></table>`;
 }
 
 function packTable(d) {
