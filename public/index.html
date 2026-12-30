@@ -1122,16 +1122,21 @@
             <div class="doc-setting-row">
               <label class="doc-setting-label" for="d_lang">单证语言</label>
               <select id="d_lang">
-                <option value="en">英文 English</option>
+                <option value="en">英文</option>
                 <option value="cn">中文</option>
                 <option value="bi">中英双语</option>
               </select>
             </div>
             <div class="doc-setting-row doc-logo-row">
-              <label class="doc-setting-label" for="d_logo">公司图片</label>
-              <input type="file" id="d_logo" accept="image/*" />
-              <span class="doc-logo-control"><img id="d_logo_preview" class="logo-prev hidden" alt="单证公司图片预览" /><button type="button" class="doc-logo-remove hidden" id="d_logo_remove" aria-label="删除公司图片" title="删除图片">×</button></span>
+              <span class="doc-setting-label">公司图片</span>
+              <input type="file" id="d_logo" accept="image/*" hidden />
+              <button type="button" class="doc-logo-trigger" id="d_logo_trigger" aria-label="上传或预览公司图片" title="点击上传或预览公司图片">
+                <svg class="doc-logo-upload-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" /></svg>
+                <img id="d_logo_preview" class="logo-prev hidden" alt="单证公司图片预览" />
+              </button>
+              <button type="button" class="doc-logo-remove hidden" id="d_logo_remove" aria-label="删除公司图片" title="删除图片">×</button>
             </div>
+            <dialog class="doc-logo-preview-dialog" id="d_logo_preview_dialog" aria-label="公司图片预览"><button type="button" class="doc-logo-preview-close" aria-label="关闭预览">×</button><img id="d_logo_preview_large" alt="公司图片预览大图" /></dialog>
             <div class="doc-setting-check" role="group" aria-label="汇率显示设置"><span class="doc-setting-label">显示汇率</span><label class="doc-radio-option"><input type="radio" name="d_showTotal" value="on" checked /><span>开启</span></label><label class="doc-radio-option"><input type="radio" name="d_showTotal" value="off" /><span>关闭</span></label></div>
             <div class="doc-setting-row doc-color-row">
               <label class="doc-setting-label" for="d_themeColor">主题颜色</label>

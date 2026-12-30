@@ -498,16 +498,38 @@ function initDocs() {
       logoPreview.src = docLogo;
       logoPreview.classList.remove('hidden');
       logoRemove.classList.remove('hidden');
-      logoPreview.parentElement.classList.remove('hidden');
+      $('#d_logo_trigger').classList.add('has-image');
     } else {
       logoPreview.removeAttribute('src');
       logoPreview.classList.add('hidden');
       logoRemove.classList.add('hidden');
-      logoPreview.parentElement.classList.add('hidden');
+      $('#d_logo_trigger').classList.remove('has-image');
     }
   };
   syncLogoControls();
-  $('#d_logo').addEventListener('change', (e) => {
+  const logoInput = $('#d_logo');
+  const logoPreviewDialog = $('#d_logo_preview_dialog');
+  const largeLogoPreview = $('#d_logo_preview_large');
+  const openLogoPreview = () => {
+    if (!docLogo) return;
+    largeLogoPreview.src = docLogo;
+    if (!logoPreviewDialog.open) logoPreviewDialog.showModal();
+  };
+  $('#d_logo_trigger').addEventListener('click', () => {
+    if (docLogo) openLogoPreview();
+    else logoInput.click();
+  });
+  $('#d_logo_trigger').addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); if (docLogo) openLogoPreview(); else logoInput.click(); }
+  });
+  $('#d_logo_trigger').setAttribute('aria-haspopup', 'dialog');
+  $('.doc-logo-preview-close').addEventListener('click', () => logoPreviewDialog.close());
+  logoPreviewDialog.addEventListener('click', event => { if (event.target === logoPreviewDialog) logoPreviewDialog.close(); });
+  logoPreviewDialog.addEventListener('close', () => largeLogoPreview.removeAttribute('src'));
+  $('#d_logo_trigger').addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); logoInput.click(); }
+  });
+  logoInput.addEventListener('change', (e) => {
     const f = e.target.files[0]; if (!f) return;
     const rd = new FileReader();
     rd.onload = () => { docLogo = rd.result; LS.set('logo', docLogo); syncLogoControls(); renderPreview(); };
