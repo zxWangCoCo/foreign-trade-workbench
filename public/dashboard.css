@@ -232,3 +232,267 @@ html[data-theme-style="flow"] body #view-dashboard .db-card-head h2{margin:0;fon
 
 html[data-theme-style="flow"] body #view-dashboard .flow-todo-open{font:inherit;line-height:1.55}
 html[data-theme-style="flow"] body #view-dashboard .db-deal{font:inherit;line-height:1.55}
+
+/* Dashboard visual refresh: calm workspace surface, clear hierarchy, and warmer card rhythm. */
+html[data-theme-style="flow"] body #view-dashboard {
+  --dash-radius: 16px;
+  --dash-card-shadow: 0 8px 24px rgba(22, 43, 77, .045), 0 1px 3px rgba(22, 43, 77, .035);
+  padding: 22px 24px 32px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 62%, var(--paper, #fff)) 0, var(--bg) 320px);
+}
+html[data-theme-style="flow"] body #view-dashboard .welcome-row {
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
+  min-height: 154px;
+  padding: 24px 28px;
+  margin: 0 0 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 20px;
+  background: linear-gradient(116deg, #10233e 0%, #15365b 62%, #1d5270 100%);
+  box-shadow: 0 14px 32px rgba(14, 39, 67, .14);
+}
+html[data-theme-style="flow"] body #view-dashboard .welcome-row::before,
+html[data-theme-style="flow"] body #view-dashboard .welcome-row::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid rgba(190, 233, 239, .12);
+  border-radius: 50%;
+}
+html[data-theme-style="flow"] body #view-dashboard .welcome-row::before { width: 320px; height: 320px; right: 250px; top: -208px; }
+html[data-theme-style="flow"] body #view-dashboard .welcome-row::after { width: 430px; height: 430px; right: 205px; top: -286px; }
+html[data-theme-style="flow"] body #view-dashboard .welcome { min-width: 0; }
+html[data-theme-style="flow"] body #view-dashboard .welcome h1 { color: #f4f8fc; font-size: clamp(25px, 2vw, 32px); font-weight: 720; letter-spacing: -.035em; line-height: 1.2; }
+html[data-theme-style="flow"] body #view-dashboard .welcome p { max-width: 720px; margin-top: 9px; color: #c4d2df; font-size: 13.5px; line-height: 1.7; }
+html[data-theme-style="flow"] body #view-dashboard .dashboard-quick {
+  align-self: center;
+  display: grid;
+  gap: 11px;
+  min-width: 330px;
+  max-width: 440px;
+  margin: 0;
+  padding: 15px 16px;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 14px;
+  background: rgba(7, 23, 41, .28);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter: blur(10px);
+}
+html[data-theme-style="flow"] body #view-dashboard .dashboard-quick-label { color: #c3d2df; font-size: 11px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+html[data-theme-style="flow"] body #view-dashboard .dashboard-quick .quick-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+html[data-theme-style="flow"] body #view-dashboard .dashboard-quick .qa-btn {
+  justify-content: flex-start;
+  min-height: 39px;
+  padding: 0 11px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 9px;
+  background: rgba(255,255,255,.08);
+  color: #f3f7fa;
+  font-size: 11.5px;
+  font-weight: 560;
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+html[data-theme-style="flow"] body #view-dashboard .dashboard-quick .qa-btn:first-child { border-color: rgba(146, 220, 219, .38); background: rgba(109, 190, 193, .16); color: #fff; }
+html[data-theme-style="flow"] body #view-dashboard .dashboard-quick .qa-btn:hover { transform: translateY(-1px); border-color: rgba(200, 236, 240, .4); background: rgba(255,255,255,.14); }
+html[data-theme-style="flow"] body #view-dashboard .dashboard-quick .qa-icon { color: #9bd8d6; }
+
+html[data-theme-style="flow"] body #view-dashboard #worldClocks.ftw-clock-panel {
+  grid-template-columns: 190px minmax(0, 1fr);
+  margin-bottom: 18px;
+  border-color: var(--line);
+  border-radius: var(--dash-radius);
+  background: var(--paper, #fff);
+  box-shadow: var(--dash-card-shadow);
+}
+html[data-theme-style="flow"] body #view-dashboard .db-clock-summary { padding: 18px 20px; background: linear-gradient(145deg, #10233e, #183d60); }
+html[data-theme-style="flow"] body #view-dashboard #worldClocks .ftw-clock-item { padding: 15px 16px; transition: background .16s ease; }
+html[data-theme-style="flow"] body #view-dashboard #worldClocks .ftw-clock-item:hover { background: color-mix(in srgb, var(--bg) 56%, var(--paper, #fff)); }
+html[data-theme-style="flow"] body #view-dashboard #worldClocks .ftw-clock-item time { font-size: 25px; letter-spacing: -.035em; }
+
+html[data-theme-style="flow"] body #view-dashboard > .stat-row {
+  gap: 10px;
+  margin-bottom: 18px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html[data-theme-style="flow"] body #view-dashboard .stat-card {
+  min-height: 126px;
+  padding: 17px 18px 15px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper, #fff);
+  box-shadow: var(--dash-card-shadow);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+html[data-theme-style="flow"] body #view-dashboard .stat-card + .stat-card { border-left: 1px solid var(--line); }
+html[data-theme-style="flow"] body #view-dashboard .stat-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent-text) 36%, var(--line)); background: var(--paper, #fff); box-shadow: 0 12px 28px rgba(22, 43, 77, .09); }
+html[data-theme-style="flow"] body #view-dashboard .stat-card::before { display: block; content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: color-mix(in srgb, var(--accent-text) 70%, #75b9c4); opacity: .74; }
+html[data-theme-style="flow"] body #view-dashboard .stat-card[data-metric="warning"]::before { background: #e2aa4a; }
+html[data-theme-style="flow"] body #view-dashboard .stat-card[data-metric="positive"]::before { background: #46a77a; }
+html[data-theme-style="flow"] body #view-dashboard .stat-card .sc-title { color: var(--ink-soft); font-size: 12px; font-weight: 560; }
+html[data-theme-style="flow"] body #view-dashboard .stat-card .sc-num { margin-top: 12px; font-size: clamp(25px, 2vw, 32px); letter-spacing: -.04em; }
+html[data-theme-style="flow"] body #view-dashboard .stat-card .sc-sub { margin-top: 7px; font-size: 11px; }
+
+html[data-theme-style="flow"] body #view-dashboard .section-grid,
+html[data-theme-style="flow"] body #view-dashboard .flow-dashboard-bottom { gap: 18px; margin-bottom: 18px; }
+html[data-theme-style="flow"] body #view-dashboard .panel {
+  border-color: var(--line);
+  border-radius: var(--dash-radius);
+  background: var(--paper, #fff);
+  box-shadow: var(--dash-card-shadow);
+  transition: box-shadow .18s ease, border-color .18s ease;
+}
+html[data-theme-style="flow"] body #view-dashboard .panel:hover { border-color: color-mix(in srgb, var(--accent-text) 16%, var(--line)); box-shadow: 0 12px 28px rgba(22, 43, 77, .065); }
+html[data-theme-style="flow"] body #view-dashboard .db-card-head { padding: 18px 20px 14px; }
+html[data-theme-style="flow"] body #view-dashboard .db-card-head h2 { font-size: 14px; letter-spacing: -.01em; }
+html[data-theme-style="flow"] body #view-dashboard .db-card-sub { margin-top: 2px; font-size: 11.5px; }
+html[data-theme-style="flow"] body #view-dashboard .todo-list,
+html[data-theme-style="flow"] body #view-dashboard #oppList { padding-right: 10px; padding-left: 10px; }
+html[data-theme-style="flow"] body #view-dashboard .db-todo-row,
+html[data-theme-style="flow"] body #view-dashboard .db-deal { border-top-color: color-mix(in srgb, var(--line) 70%, transparent); }
+html[data-theme-style="flow"] body #view-dashboard .db-pipeline-stages { padding: 2px 10px 12px; }
+html[data-theme-style="flow"] body #view-dashboard .db-pipeline-row { min-height: 41px; }
+html[data-theme-style="flow"] body #view-dashboard .db-funnel { height: 7px; margin-top: 2px; border-radius: 99px; }
+html[data-theme-style="flow"] body #view-dashboard .db-chart-summary { padding-top: 3px; }
+html[data-theme-style="flow"] body #view-dashboard .db-chart { padding-bottom: 18px; }
+html[data-theme-style="flow"] body #view-dashboard .flow-deals-column { gap: 18px; }
+html[data-theme-style="flow"] body #view-dashboard .db-fx-grid { padding-top: 2px; }
+html[data-theme-style="flow"] body #view-dashboard .db-fx-pair b { font-size: 15px; }
+
+@media (max-width: 1100px) {
+  html[data-theme-style="flow"] body #view-dashboard { padding: 18px 18px 28px; }
+  html[data-theme-style="flow"] body #view-dashboard .welcome-row { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  html[data-theme-style="flow"] body #view-dashboard .dashboard-quick { min-width: 0; max-width: 520px; width: 100%; box-sizing: border-box; }
+}
+@media (max-width: 820px) {
+  html[data-theme-style="flow"] body #view-dashboard { padding: 14px 12px 24px; }
+  html[data-theme-style="flow"] body #view-dashboard .welcome-row { min-height: 0; gap: 18px; padding: 20px; border-radius: 16px; }
+  html[data-theme-style="flow"] body #view-dashboard .welcome h1 { font-size: 25px; }
+  html[data-theme-style="flow"] body #view-dashboard #worldClocks.ftw-clock-panel { grid-template-columns: minmax(0, 1fr); }
+  html[data-theme-style="flow"] body #view-dashboard .stat-card { min-height: 116px; padding: 15px 14px; }
+  html[data-theme-style="flow"] body #view-dashboard .db-card-head { padding: 15px 16px 12px; }
+}
+@media (max-width: 480px) {
+  html[data-theme-style="flow"] body #view-dashboard { padding-right: 10px; padding-left: 10px; }
+  html[data-theme-style="flow"] body #view-dashboard .welcome-row { padding: 18px 16px; }
+  html[data-theme-style="flow"] body #view-dashboard .welcome h1 { font-size: 23px; }
+  html[data-theme-style="flow"] body #view-dashboard .welcome p { font-size: 12px; }
+  html[data-theme-style="flow"] body #view-dashboard .dashboard-quick { padding: 12px; }
+  html[data-theme-style="flow"] body #view-dashboard .dashboard-quick .quick-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html[data-theme-style="flow"] body #view-dashboard .stat-card { min-height: 110px; padding: 14px 12px; }
+  html[data-theme-style="flow"] body #view-dashboard .stat-card .sc-num { font-size: 24px; }
+}
+/* Finishing layer: richer depth, clearer section rhythm, and tactile controls. */
+html[data-theme-style="flow"] body #view-dashboard {
+  background-image: radial-gradient(ellipse at 92% 0%, color-mix(in srgb, var(--accent-text) 7%, transparent), transparent 34%), linear-gradient(180deg, color-mix(in srgb, var(--bg) 62%, var(--paper, #fff)) 0, var(--bg) 320px);
+}
+html[data-theme-style="flow"] body #view-dashboard .welcome-row {
+  background-image: radial-gradient(circle at 75% 20%, rgba(117, 201, 202, .18), transparent 28%), linear-gradient(116deg, #10233e 0%, #15365b 62%, #1d5270 100%);
+}
+html[data-theme-style="flow"] body #view-dashboard .welcome h1 { text-shadow: 0 2px 16px rgba(3, 13, 29, .22); }
+html[data-theme-style="flow"] body #view-dashboard .welcome p { max-width: 650px; }
+html[data-theme-style="flow"] body #view-dashboard .dashboard-quick { position: relative; }
+html[data-theme-style="flow"] body #view-dashboard .dashboard-quick::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: -1px;
+  width: 42px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #8ad4d1, transparent);
+}
+html[data-theme-style="flow"] body #view-dashboard .dashboard-quick .qa-btn:focus-visible,
+html[data-theme-style="flow"] body #view-dashboard .db-link:focus-visible,
+html[data-theme-style="flow"] body #view-dashboard .db-small-button:focus-visible,
+html[data-theme-style="flow"] body #view-dashboard .db-pipeline-row:focus-visible,
+html[data-theme-style="flow"] body #view-dashboard .db-deal:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent-text) 72%, white);
+  outline-offset: 2px;
+}
+html[data-theme-style="flow"] body #view-dashboard #worldClocks.ftw-clock-panel { position: relative; }
+html[data-theme-style="flow"] body #view-dashboard .db-clock-summary { background-image: radial-gradient(circle at 90% 10%, rgba(130, 207, 207, .17), transparent 38%), linear-gradient(145deg, #10233e, #183d60); }
+html[data-theme-style="flow"] body #view-dashboard .db-clock-summary::after { opacity: .55; }
+html[data-theme-style="flow"] body #view-dashboard .db-clock-count { letter-spacing: -.045em; }
+html[data-theme-style="flow"] body #view-dashboard #worldClocks .ftw-clock-item { position: relative; }
+html[data-theme-style="flow"] body #view-dashboard #worldClocks .ftw-clock-item time { font-variant-numeric: tabular-nums; }
+html[data-theme-style="flow"] body #view-dashboard .stat-card { isolation: isolate; }
+html[data-theme-style="flow"] body #view-dashboard .stat-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 76px;
+  height: 76px;
+  right: -28px;
+  bottom: -38px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent-text) 6%, transparent);
+  display: block;
+}
+html[data-theme-style="flow"] body #view-dashboard .stat-card[data-metric="warning"]::after { background: rgba(226, 170, 74, .09); }
+html[data-theme-style="flow"] body #view-dashboard .stat-card[data-metric="positive"]::after { background: rgba(70, 167, 122, .09); }
+html[data-theme-style="flow"] body #view-dashboard .stat-card .sc-num { font-variant-numeric: tabular-nums; }
+html[data-theme-style="flow"] body #view-dashboard .stat-card:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+html[data-theme-style="flow"] body #view-dashboard .panel { overflow: hidden; }
+html[data-theme-style="flow"] body #view-dashboard .db-card-head {
+  position: relative;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 38%, var(--paper, #fff)), var(--paper, #fff));
+}
+html[data-theme-style="flow"] body #view-dashboard .db-card-head::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent-text) 24%, var(--line)), var(--line) 38%, transparent);
+}
+html[data-theme-style="flow"] body #view-dashboard .db-card-head h2 { font-weight: 680; }
+html[data-theme-style="flow"] body #view-dashboard .db-card-head h2::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 14px;
+  margin-right: 9px;
+  vertical-align: -2px;
+  border-radius: 3px;
+  background: var(--accent-text);
+  opacity: .72;
+}
+html[data-theme-style="flow"] body #view-dashboard .db-todo-row,
+html[data-theme-style="flow"] body #view-dashboard .db-deal,
+html[data-theme-style="flow"] body #view-dashboard .db-pipeline-row { transition: background .16s ease, transform .16s ease; }
+html[data-theme-style="flow"] body #view-dashboard .db-todo-row:hover,
+html[data-theme-style="flow"] body #view-dashboard .db-deal:hover { background: color-mix(in srgb, var(--accent-text) 4%, var(--paper, #fff)); }
+html[data-theme-style="flow"] body #view-dashboard .db-pipeline-row:hover { background: color-mix(in srgb, var(--accent-text) 5%, var(--paper, #fff)); transform: translateX(2px); }
+html[data-theme-style="flow"] body #view-dashboard .db-stage { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 10%, transparent); }
+html[data-theme-style="flow"] body #view-dashboard .db-deal-avatar { border-radius: 10px; background: linear-gradient(145deg, color-mix(in srgb, var(--accent-text) 10%, var(--paper, #fff)), var(--bg)); }
+html[data-theme-style="flow"] body #view-dashboard .db-chart-summary b,
+html[data-theme-style="flow"] body #view-dashboard .db-pipeline-foot b,
+html[data-theme-style="flow"] body #view-dashboard .db-fx-pair b { font-variant-numeric: tabular-nums; letter-spacing: -.025em; }
+html[data-theme-style="flow"] body #view-dashboard .db-chart .db-revenue-bar { transition: opacity .16s ease, filter .16s ease; }
+html[data-theme-style="flow"] body #view-dashboard .db-chart .db-revenue-bar:hover { filter: brightness(.94); }
+html[data-theme-style="flow"] body #view-dashboard .db-fx-pair b { color: var(--ink-2, var(--ink)); }
+html[data-theme-style="flow"] body #view-dashboard .db-fx-pair:hover { background: color-mix(in srgb, var(--accent-text) 3%, transparent); }
+@media (max-width: 820px) {
+  html[data-theme-style="flow"] body #view-dashboard .db-card-head::after { left: 16px; right: 16px; }
+  html[data-theme-style="flow"] body #view-dashboard .db-card-head h2::before { margin-right: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme-style="flow"] body #view-dashboard .stat-card,
+  html[data-theme-style="flow"] body #view-dashboard .panel,
+  html[data-theme-style="flow"] body #view-dashboard #worldClocks .ftw-clock-item,
+  html[data-theme-style="flow"] body #view-dashboard .db-todo-row,
+  html[data-theme-style="flow"] body #view-dashboard .db-deal,
+  html[data-theme-style="flow"] body #view-dashboard .db-pipeline-row,
+  html[data-theme-style="flow"] body #view-dashboard .db-chart .db-revenue-bar { transition: none; }
+}

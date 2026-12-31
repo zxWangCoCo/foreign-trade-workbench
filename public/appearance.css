@@ -311,6 +311,38 @@ html[data-scheme] body main #view-dashboard .db-clock-summary{background:var(--f
 html[data-scheme] body main #view-dashboard .db-clock-summary :is(.db-clock-label,.db-clock-local,small){color:#c7d5eb}
 html[data-scheme] body main #view-dashboard .db-clock-local b{color:var(--highlight)}
 html[data-scheme] body main #view-dashboard .db-clock-working{background:color-mix(in srgb,var(--positive) 34%,var(--paper))}
+html[data-scheme=light] body main #view-dashboard .welcome-row{
+  background-image:radial-gradient(circle at 76% 20%,color-mix(in srgb,var(--action) 9%,transparent),transparent 28%),linear-gradient(116deg,#ffffff 0%,color-mix(in srgb,var(--action) 5%,var(--paper)) 65%,#edf3fb 100%);
+  border-color:color-mix(in srgb,var(--action) 12%,var(--rule));
+  box-shadow:0 12px 30px rgba(25,48,83,.08)
+}
+html[data-scheme=light] body main #view-dashboard .welcome h1{color:var(--text);text-shadow:none}
+html[data-scheme=light] body main #view-dashboard .welcome p{color:var(--quiet)}
+html[data-scheme=light] body main #view-dashboard .welcome-row::before,
+html[data-scheme=light] body main #view-dashboard .welcome-row::after{border-color:color-mix(in srgb,var(--action) 12%,transparent)}
+html[data-scheme=light] body main #view-dashboard .dashboard-quick{
+  background:color-mix(in srgb,var(--paper) 88%,var(--canvas));
+  border-color:color-mix(in srgb,var(--action) 13%,var(--rule));
+  box-shadow:0 4px 14px rgba(25,48,83,.06),inset 0 1px 0 #fff
+}
+html[data-scheme=light] body main #view-dashboard .dashboard-quick-label{color:var(--quiet)}
+html[data-scheme=light] body main #view-dashboard .dashboard-quick .qa-btn{
+  background:var(--paper);color:var(--text);border-color:var(--rule)
+}
+html[data-scheme=light] body main #view-dashboard .dashboard-quick .qa-btn:first-child{
+  background:color-mix(in srgb,var(--action) 8%,var(--paper));
+  color:var(--action-deep);border-color:color-mix(in srgb,var(--action) 25%,var(--rule))
+}
+html[data-scheme=light] body main #view-dashboard .dashboard-quick .qa-icon{color:var(--action)}
+html[data-scheme=light] body main #view-dashboard .db-clock-summary{
+  background:radial-gradient(circle at 90% 10%,color-mix(in srgb,var(--action) 9%,transparent),transparent 38%),linear-gradient(145deg,#fff,color-mix(in srgb,var(--action) 5%,var(--paper)));
+  color:var(--text);border-right:1px solid var(--rule)
+}
+html[data-scheme=light] body main #view-dashboard .db-clock-summary :is(.db-clock-label,.db-clock-local,small){color:var(--quiet)}
+html[data-scheme=light] body main #view-dashboard .db-clock-local b{color:var(--action-deep)}
+html[data-scheme=light] body main #view-dashboard .db-clock-summary::after{opacity:.22;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--action) 7%,transparent) 0 1px,transparent 1px 24px)}
+html[data-scheme=light] body main #view-dashboard .ftw-clock-actions button{color:var(--secondary);border-color:var(--rule);background:rgba(255,255,255,.72)}
+html[data-scheme=light] body main #view-dashboard .ftw-clock-actions button:hover{color:var(--action-deep);border-color:var(--action)}
 html[data-scheme] body .app main .view :is(.tag,.status-tag){font-weight:600}
 html[data-scheme] body .app main>.view .drawer.open{border-radius:18px 0 0 18px;box-shadow:-8px 0 42px #060f2544}
 html[data-scheme] body .app main .view>.panel-head{flex-wrap:wrap;gap:10px}
