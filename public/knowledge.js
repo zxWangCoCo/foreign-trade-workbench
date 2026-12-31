@@ -153,7 +153,7 @@ async function renderKnowledgeView() {
   const sec = document.getElementById('view-knowledge');
   if (!sec) return;
   sec.innerHTML = `
-    <div class="sales-page-heading"><div><div class="page-eyebrow">KNOWLEDGE</div><h2>资料 / 知识库</h2><p>沉淀业务资料、客户历史报价和来源单据</p></div><div class="sales-actions"><button type="button" class="btn-primary" id="kbNew">＋ 新建资料</button></div></div>
+    <div class="sales-page-heading knowledge-banner"><div><div class="page-eyebrow">KNOWLEDGE · ARCHIVE</div><h2>资料 / 知识库</h2><p>沉淀业务资料、客户历史报价和来源单据</p></div><div class="sales-actions"><button type="button" class="btn-primary" id="kbNew">＋ 新建资料</button></div></div>
     <div class="sales-tabs knowledge-sections"><button type="button" data-kb-section="documents">业务资料</button><button type="button" data-kb-section="history" id="kbHistory">客户历史报价</button></div>
     <div id="kbDocumentsPanel"><div class="kb-toolbar">
       <label>搜索 <input id="kbSearch" placeholder="标题 / 正文关键词"/></label>

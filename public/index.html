@@ -27,7 +27,7 @@
 <link rel="stylesheet" href="/crm-prototypes.css?v=20261231client-icons1">
 <link rel="stylesheet" href="sales-workspace.css?v=20261231quote-heading1">
   <link rel="stylesheet" href="tasks-board.css?v=20261231dossier1">
-  <link rel="stylesheet" href="appearance.css?v=20261231task-calendar1">
+  <link rel="stylesheet" href="appearance.css?v=20270101knowledge-dossier1">
   <link rel="stylesheet" href="crm-vis.css?v=20261219perf1">
   <link rel="stylesheet" href="sidebar-brand.css?v=20261219brand1">
   <script src="crm-vis.js?v=20261219viz1"></script>
@@ -1252,10 +1252,10 @@
 
     <!-- ============ 出货 / 物流 ============ -->
     <section id="view-shipments" class="view">
-      <div class="panel-head row">
-        <h2>出货 / 物流</h2>
-        <div class="row-right"><input type="search" class="search" id="shipClientSearch" placeholder="档案编号、客户、单号" aria-label="出货按档案编号、客户或单号筛选"><button class="btn-ghost" hidden id="freightHistory">历史运费</button><button id="shipAdd" class="btn-primary">+ 新增出货</button></div>
+      <div class="sales-page-heading module-banner shipments-heading">
+        <div><div class="page-eyebrow">SHIPMENTS &amp; LOGISTICS</div><h2>出货 / 物流</h2><p>集中查看运输安排、承运信息与预计到港</p></div>
       </div>
+      <div class="module-toolbar shipments-toolbar"><input type="search" class="search" id="shipClientSearch" placeholder="档案编号、客户、单号" aria-label="出货按档案编号、客户或单号筛选"><button class="btn-ghost" hidden id="freightHistory">历史运费</button><button id="shipAdd" class="btn-primary">+ 新增出货</button></div>
       <div class="table-wrap">
         <table class="data-table">
           <thead><tr><th>出货单号</th><th>客户</th><th>关联订单</th><th>订单状态</th><th>出货状态</th><th>承运</th><th>运单号</th><th>ETA</th><th>目的港</th><th>操作</th></tr></thead>
@@ -1266,10 +1266,10 @@
 
     <!-- ============ 供应商 ============ -->
     <section id="view-suppliers" class="view">
-      <div class="panel-head row">
-        <h2>供应商</h2>
-        <div class="row-right"><button id="suppAdd" class="btn-primary">+ 新增供应商</button></div>
+      <div class="sales-page-heading module-banner suppliers-heading">
+        <div><div class="page-eyebrow">SUPPLIERS</div><h2>供应商</h2><p>集中管理供应商联系信息、供应范围与资料附件</p></div>
       </div>
+      <div class="module-toolbar suppliers-toolbar"><button id="suppAdd" class="btn-primary">+ 新增供应商</button></div>
       <div class="table-wrap">
         <table class="data-table">
           <thead><tr><th>名称</th><th>类别</th><th>联系人</th><th>电话</th><th>邮箱</th><th>供应产品</th><th>资料附件夹</th><th>操作</th></tr></thead>
@@ -1503,7 +1503,7 @@
   <script src="chatlog.js?v=20260914sort"></script>
   <script src="wa.js?v=20260914b"></script>
   <script src="reminders.js?v=20260921d"></script>
-  <script src="knowledge.js?v=20261008b"></script>
+  <script src="knowledge.js?v=20270101knowledge-dossier1"></script>
   <script src="crm-import.js?v=20261208perf1"></script>
   <script src="combo.js?v=20261218ui5"></script>
   <script src="ui-layout.js?v=20261116dash2"></script>

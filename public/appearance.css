@@ -1015,7 +1015,44 @@ html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) :is(.bo
   html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .board .ic:hover{transform:none}
 }
 
-#view-products .catalog-heading > .sales-actions {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#view-products .catalog-heading > .sales-actions,#view-knowledge > .knowledge-banner .sales-actions {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#view-knowledge > .knowledge-banner {min-height:168px;margin:0 0 16px}
+#view-knowledge > .knowledge-banner p {margin:6px 0 0;color:var(--quiet);font-size:13px;line-height:1.6}
+#view-knowledge .knowledge-sections {margin:0 0 12px}
+#view-knowledge .kb-toolbar {display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin:0 0 12px;padding:10px 12px;border:1px solid var(--rule);border-radius:14px;background:var(--paper);box-shadow:0 3px 10px rgba(15,36,66,.05)}
+#view-knowledge .kb-toolbar label {display:flex;align-items:center;gap:7px;color:var(--quiet);font-size:12px}
+#view-knowledge .kb-toolbar input {min-width:min(280px,42vw)}
+#view-knowledge .kb-cats {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+#view-knowledge .kb-cats .chip {border-color:var(--rule);background:var(--paper);color:var(--quiet);transition:background .16s ease,border-color .16s ease,color .16s ease}
+#view-knowledge .kb-cats .chip:hover {border-color:color-mix(in srgb,var(--accent-text) 45%,var(--rule));color:var(--accent-text)}
+#view-knowledge .kb-cats .chip.active {border-color:var(--accent-text);background:color-mix(in srgb,var(--accent-text) 11%,var(--paper));color:var(--accent-text)}
+#view-knowledge .kb-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));align-items:stretch;gap:14px}
+#view-knowledge .kb-card {min-width:0;padding:16px;border:1px solid var(--rule);border-radius:16px;background:var(--paper);box-shadow:0 5px 16px rgba(15,36,66,.045);transition:border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+#view-knowledge .kb-card:hover {transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent-text) 40%,var(--rule));box-shadow:0 10px 24px rgba(15,36,66,.09)}
+#view-knowledge .kb-card .kb-tt {color:var(--text);font-size:15px;line-height:1.5}
+#view-knowledge .kb-card .kb-desc {color:var(--quiet);line-height:1.65}
+#view-knowledge .kb-card .kb-foot {gap:8px;flex-wrap:wrap;padding-top:9px;border-top:1px solid color-mix(in srgb,var(--rule) 75%,transparent)}
+#view-knowledge .kb-card > div:last-child {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#view-knowledge .kb-card .btn-mini {min-height:30px;padding-inline:10px}
+@media(max-width:700px){#view-knowledge > .knowledge-banner{min-height:0;padding:20px;border-radius:18px}#view-knowledge .kb-toolbar{justify-content:flex-start}#view-knowledge .kb-toolbar label{flex:1 1 100%}#view-knowledge .kb-toolbar input{min-width:0;width:100%}#view-knowledge .kb-grid{grid-template-columns:1fr}}
+#view-shipments > .module-banner,#view-suppliers > .module-banner {display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;position:relative;isolation:isolate;overflow:hidden;min-height:168px;margin:0 0 16px;padding:24px 28px;border:1px solid var(--rule);border-radius:22px;background:radial-gradient(circle at 89% -75px,transparent 0 195px,color-mix(in srgb,var(--action) 10%,transparent) 196px,transparent 197px),repeating-linear-gradient(115deg,transparent 0 8px,color-mix(in srgb,var(--action) 5%,transparent) 8px 9px),linear-gradient(115deg,var(--paper),color-mix(in srgb,var(--action) 10%,var(--paper)))}
+html[data-scheme=dark] body #view-shipments > .module-banner,html[data-scheme=dark] body #view-suppliers > .module-banner {background:radial-gradient(circle at 89% -75px,transparent 0 195px,#bfedef1c 196px,transparent 197px),repeating-linear-gradient(115deg,transparent 0 8px,#ffffff08 8px 9px),radial-gradient(ellipse at 84% 0,#529dba50,transparent 58%),linear-gradient(115deg,#0d1e32,#193d56)}
+:is(#view-shipments,#view-suppliers) > .module-banner .page-eyebrow {display:flex;align-items:center;gap:9px;color:var(--accent-text);font:600 10.5px var(--num);letter-spacing:.18em;text-transform:uppercase}
+:is(#view-shipments,#view-suppliers) > .module-banner .page-eyebrow::before {content:"";width:24px;border-top:1px solid currentColor}
+:is(#view-shipments,#view-suppliers) > .module-banner h2 {margin:6px 0;color:var(--text);font:600 clamp(24px,2vw,30px)/1.25 Georgia,"Noto Serif SC","Songti SC",SimSun,serif}
+:is(#view-shipments,#view-suppliers) > .module-banner p {margin:0;color:var(--quiet);font-size:13px;line-height:1.6}
+#view-shipments > .module-banner .row-right {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+:is(#view-shipments,#view-suppliers) > .module-toolbar {display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0 0 14px;padding:10px 12px;border:1px solid var(--rule);border-radius:14px;background:var(--paper);box-shadow:0 3px 10px rgba(15,36,66,.05)}
+#view-shipments > .shipments-toolbar .search {width:min(360px,45vw)}
+@media(max-width:700px){:is(#view-shipments,#view-suppliers) > .module-toolbar{justify-content:flex-start;flex-wrap:wrap}#view-shipments > .shipments-toolbar .search{width:100%;max-width:none}}
+#view-shipments > .table-wrap,#view-suppliers > .table-wrap {overflow:auto;border:0;border-radius:0;box-shadow:none;background:transparent}
+:is(#view-shipments,#view-suppliers) > .table-wrap .data-table :is(th,td) {text-align:center;vertical-align:middle}
+:is(#view-shipments,#view-suppliers) > .table-wrap .data-table th {border-bottom:2px solid color-mix(in srgb,var(--accent-text) 26%,var(--rule))}
+:is(#view-shipments,#view-suppliers) > .table-wrap .data-table tbody tr,
+:is(#view-shipments,#view-suppliers) > .table-wrap .data-table tbody tr:nth-child(odd),
+:is(#view-shipments,#view-suppliers) > .table-wrap .data-table tbody tr:nth-child(even) {background:var(--paper)!important}
+:is(#view-shipments,#view-suppliers) > .table-wrap .data-table tbody tr > td {background:var(--paper)!important}
+:is(#view-shipments,#view-suppliers) > .table-wrap .data-table tbody tr:hover td {background:color-mix(in srgb,var(--accent-text) 5%,var(--paper))}
 
 /* Center catalog list content without changing the card view or detail drawer. */
 #view-products #catalogProducts .data-table :is(th,td) {text-align:center;vertical-align:middle}
@@ -1024,7 +1061,7 @@ html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) :is(.bo
 #view-products #productBody :is(.catalog-tags,.catalog-parameter-preview) {justify-content:center;text-align:center}
 
 /* Sales and task workspaces share the client dossier typography and paper treatment. */
-html[data-scheme] body main :is(:is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head,#view-products .catalog-heading) {
+html[data-scheme] body main :is(:is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head,#view-products .catalog-heading,#view-knowledge > .knowledge-banner) {
   border-radius:22px;
   padding:clamp(16px,2vw,28px); gap:16px; flex-wrap:wrap;
   border:1px solid var(--rule);
@@ -1032,16 +1069,16 @@ html[data-scheme] body main :is(:is(#live-sales-quotes,#live-sales-orders,#live-
   display:flex;align-items:center;justify-content:space-between;
   background:radial-gradient(circle at 89% -75px,transparent 0 195px,var(--banner-ring) 196px,transparent 197px),repeating-linear-gradient(115deg,transparent 0 8px,var(--banner-stripe) 8px 9px),radial-gradient(ellipse at 84% 0,var(--banner-glow),transparent 58%),linear-gradient(115deg,var(--banner-start),var(--banner-end));
 }
-html[data-scheme=dark] body main :is(:is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head,#view-products .catalog-heading) {
+html[data-scheme=dark] body main :is(:is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head,#view-products .catalog-heading,#view-knowledge > .knowledge-banner) {
   --banner-start:#0d1e32;--banner-end:#193d56;--banner-glow:#529dba50;--banner-stripe:#ffffff08;--banner-ring:#bfedef1c;--banner-label:#97dadb;
 }
-html[data-scheme] body main :is(:is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head,#view-products .catalog-heading) h2 {
+html[data-scheme] body main :is(:is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head,#view-products .catalog-heading,#view-knowledge > .knowledge-banner) h2 {
   font-family:Georgia,"Noto Serif SC","Songti SC",SimSun,serif;font-size:clamp(24px,2vw,30px);color:var(--text);
 }
-html[data-scheme] body main :is(:is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head,#view-products .catalog-heading) .eyebrow {
+html[data-scheme] body main :is(:is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head,#view-products .catalog-heading,#view-knowledge > .knowledge-banner) .eyebrow {
   display:inline-flex;align-items:center;font:600 10.5px var(--num);letter-spacing:.18em;color:var(--banner-label);text-transform:uppercase;
 }
-html[data-scheme] body main :is(:is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head,#view-products .catalog-heading) .eyebrow::before {
+html[data-scheme] body main :is(:is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head,#view-products .catalog-heading,#view-knowledge > .knowledge-banner) .eyebrow::before {
   content:"";display:inline-block;width:24px;margin-inline-end:9px;vertical-align:middle;border-top:1px solid currentColor;
 }
 html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .fbar {
