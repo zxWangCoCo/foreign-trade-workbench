@@ -1015,8 +1015,16 @@ html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) :is(.bo
   html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .board .ic:hover{transform:none}
 }
 
+#view-products .catalog-heading > .sales-actions {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+
+/* Center catalog list content without changing the card view or detail drawer. */
+#view-products #catalogProducts .data-table :is(th,td) {text-align:center;vertical-align:middle}
+#view-products #productBody .catalog-product-info {justify-content:center;align-items:center;gap:8px;text-align:center;margin-inline:auto}
+#view-products #productBody .catalog-product-info > span:last-child {flex:0 1 auto;min-width:0}
+#view-products #productBody :is(.catalog-tags,.catalog-parameter-preview) {justify-content:center;text-align:center}
+
 /* Sales and task workspaces share the client dossier typography and paper treatment. */
-html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head {
+html[data-scheme] body main :is(:is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head,#view-products .catalog-heading) {
   border-radius:22px;
   padding:clamp(16px,2vw,28px); gap:16px; flex-wrap:wrap;
   border:1px solid var(--rule);
@@ -1024,16 +1032,16 @@ html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders,#live-task
   display:flex;align-items:center;justify-content:space-between;
   background:radial-gradient(circle at 89% -75px,transparent 0 195px,var(--banner-ring) 196px,transparent 197px),repeating-linear-gradient(115deg,transparent 0 8px,var(--banner-stripe) 8px 9px),radial-gradient(ellipse at 84% 0,var(--banner-glow),transparent 58%),linear-gradient(115deg,var(--banner-start),var(--banner-end));
 }
-html[data-scheme=dark] body main :is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head {
+html[data-scheme=dark] body main :is(:is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head,#view-products .catalog-heading) {
   --banner-start:#0d1e32;--banner-end:#193d56;--banner-glow:#529dba50;--banner-stripe:#ffffff08;--banner-ring:#bfedef1c;--banner-label:#97dadb;
 }
-html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head h2 {
+html[data-scheme] body main :is(:is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head,#view-products .catalog-heading) h2 {
   font-family:Georgia,"Noto Serif SC","Songti SC",SimSun,serif;font-size:clamp(24px,2vw,30px);color:var(--text);
 }
-html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head .eyebrow {
+html[data-scheme] body main :is(:is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head,#view-products .catalog-heading) .eyebrow {
   display:inline-flex;align-items:center;font:600 10.5px var(--num);letter-spacing:.18em;color:var(--banner-label);text-transform:uppercase;
 }
-html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head .eyebrow::before {
+html[data-scheme] body main :is(:is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head,#view-products .catalog-heading) .eyebrow::before {
   content:"";display:inline-block;width:24px;margin-inline-end:9px;vertical-align:middle;border-top:1px solid currentColor;
 }
 html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .fbar {
