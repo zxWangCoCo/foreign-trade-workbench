@@ -809,8 +809,8 @@ html[data-scheme][data-theme-style] body .content main :is(#crm-clients) .card-h
   border-radius:15px 15px 0 0;
 }
 html[data-scheme][data-theme-style] body .content main :is(#crm-clients) .card-h::after{
-  content:"";position:absolute;left:20px;right:20px;bottom:0;height:1px;
-  background:linear-gradient(90deg,color-mix(in srgb,var(--accent-text) 30%,var(--line)),var(--line) 40%,transparent);
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--accent-text) 30%,var(--line)),var(--line) 40%);
 }
 html[data-scheme][data-theme-style] body .content main :is(#crm-clients) .card-h h2::before{
   content:"";display:inline-block;width:8px;height:8px;margin-right:10px;vertical-align:1px;
@@ -834,7 +834,6 @@ html[data-scheme][data-theme-style] body .content main :is(#crm-clients) .cl-tab
 }
 html[data-scheme][data-theme-style] body .content main :is(#crm-clients) .cl-table tbody tr.sel td{
   background:color-mix(in srgb,var(--accent-text) 8%,var(--paper,#fff));
-  box-shadow:inset 3px 0 0 var(--accent-text);
 }
 html[data-scheme][data-theme-style] body .content main :is(#crm-clients) .cards{gap:12px}
 html[data-scheme][data-theme-style] body .content main :is(#crm-clients) .ccard{
@@ -861,7 +860,7 @@ html[data-scheme][data-theme-style] body .content main :is(#crm-clients) :is(.kp
 @media(max-width:820px){
   html[data-scheme][data-theme-style] body .content main :is(#crm-clients) .head{padding:20px;border-radius:18px;gap:16px}
   html[data-scheme][data-theme-style] body .content main :is(#crm-clients) .kpis{gap:8px}
-  html[data-scheme][data-theme-style] body .content main :is(#crm-clients) .card-h::after{left:16px;right:16px}
+  html[data-scheme][data-theme-style] body .content main :is(#crm-clients) .card-h::after{left:0;right:0}
   html[data-scheme][data-theme-style] body .content main :is(#crm-clients) .fbar{margin:0 -14px 12px;border-radius:0;border-left-width:0;border-right-width:0}
 }
 @media(prefers-reduced-motion:reduce){
@@ -869,13 +868,7 @@ html[data-scheme][data-theme-style] body .content main :is(#crm-clients) :is(.kp
   html[data-scheme][data-theme-style] body .content main :is(#crm-clients) :is(.kpi,.ccard):hover{transform:none}
 }
 
-/* 客户列表：表头与单元格内容水平/垂直居中，并增加表格外框 */
-html[data-scheme][data-theme-style] body .content main :is(#crm-clients) .tbl-wrap{
-  border:1px solid color-mix(in srgb,var(--accent-text) 16%,var(--rule));
-  border-radius:14px;
-  background:var(--paper,#fff);
-  box-shadow:0 8px 24px rgba(15,36,66,.055),0 1px 3px rgba(15,36,66,.04);
-}
+/* 客户列表：表头与单元格内容水平/垂直居中（外框已按需求去掉） */
 html[data-scheme][data-theme-style] body .content main :is(#crm-clients) .cl-table th,
 html[data-scheme][data-theme-style] body .content main :is(#crm-clients) .cl-table td{
   text-align:center;
@@ -892,4 +885,137 @@ html[data-scheme][data-theme-style] body .content main :is(#crm-clients) .cl-tab
 }
 html[data-scheme][data-theme-style] body .content main :is(#crm-clients) .cl-table tbody tr:last-child td{
   border-bottom:0;
+}
+
+/* ============ 询盘/商机模块 · 「外贸档案卷宗」编辑风（与客户资料模块同标准，边框一律直角） ============ */
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .head{
+  position:relative;isolation:isolate;align-items:center;gap:28px;flex-wrap:wrap;
+  padding:26px 30px 24px;margin:0 0 20px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.08);border-radius:22px;
+  background:
+    repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 1px,transparent 1px 9px),
+    radial-gradient(circle at 82% 24%,rgba(122,196,192,.2),transparent 34%),
+    linear-gradient(118deg,#0e2036 0%,#16345a 58%,#1b4a67 100%);
+  box-shadow:0 18px 40px -18px rgba(9,30,58,.55),inset 0 1px 0 rgba(255,255,255,.06);
+}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .head::before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(130% 100% at 100% 0%,transparent 52%,rgba(2,10,24,.38));
+}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .head::after{
+  content:"";position:absolute;z-index:0;pointer-events:none;border:1px solid rgba(190,233,239,.14);border-radius:50%;
+  width:400px;height:400px;right:-70px;top:-250px;
+}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .head > div:first-child{position:relative;z-index:1;min-width:0}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .head .eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font:600 10.5px var(--num);letter-spacing:.22em;text-transform:uppercase;color:#8fd4cf;
+}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .head .eyebrow::before{
+  content:"";width:26px;height:1px;background:currentColor;opacity:.75;
+}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .head h2{
+  margin:6px 0 0;color:#f4f8fc;
+  font-family:Georgia,"Source Han Serif SC","Noto Serif SC","Songti SC",SimSun,serif;
+  font-size:clamp(24px,2vw,30px);font-weight:600;letter-spacing:.01em;line-height:1.25;
+}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .head p{color:#b9c9d8;font-size:13px;line-height:1.65}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .head .r{position:relative;z-index:1}
+html[data-scheme=light][data-theme-style] body .content main :is(#crm-enquiry) .head{
+  background:
+    repeating-linear-gradient(115deg,color-mix(in srgb,var(--action) 5%,transparent) 0 1px,transparent 1px 9px),
+    radial-gradient(circle at 82% 24%,color-mix(in srgb,var(--action) 9%,transparent),transparent 34%),
+    linear-gradient(118deg,#fdfcf9 0%,color-mix(in srgb,var(--action) 4%,var(--paper)) 60%,#eef3fa 100%);
+  border-color:color-mix(in srgb,var(--action) 14%,var(--rule));
+  box-shadow:0 14px 34px -16px rgba(25,48,83,.22),inset 0 1px 0 #fff;
+}
+html[data-scheme=light][data-theme-style] body .content main :is(#crm-enquiry) .head::before{background:radial-gradient(130% 100% at 100% 0%,transparent 55%,color-mix(in srgb,var(--action) 6%,transparent))}
+html[data-scheme=light][data-theme-style] body .content main :is(#crm-enquiry) .head::after{border-color:color-mix(in srgb,var(--action) 16%,transparent)}
+html[data-scheme=light][data-theme-style] body .content main :is(#crm-enquiry) .head .eyebrow{color:var(--action-deep)}
+html[data-scheme=light][data-theme-style] body .content main :is(#crm-enquiry) .head h2{color:var(--text)}
+html[data-scheme=light][data-theme-style] body .content main :is(#crm-enquiry) .head p{color:var(--quiet)}
+
+/* 阶段汇总横栏 */
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .card.rail{
+  border-radius:var(--r);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 30%,var(--paper,#fff)),var(--paper,#fff));
+  box-shadow:0 8px 24px rgba(15,36,66,.05),0 1px 3px rgba(15,36,66,.04);
+}
+
+/* 筛选栏（覆盖 crm-vis.css 的通栏锚定，使其与表格左右对齐） */
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) #eqp-fbar{
+  position:sticky;top:0;
+  border:1px solid var(--rule);border-radius:14px;
+  background:color-mix(in srgb,var(--paper,#fff) 86%,var(--bg));
+  box-shadow:0 4px 14px rgba(15,36,66,.05);margin:0 0 16px;padding:10px 14px;
+}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .fbar .seg.tabs button[aria-selected=true]{
+  color:var(--accent-text);
+}
+
+/* 看板 */
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .board .col{
+  border-radius:10px;background:color-mix(in srgb,var(--bg) 42%,var(--paper,#fff));
+}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .board .col-h{
+  border-bottom:2px solid color-mix(in srgb,var(--accent-text) 22%,var(--line));
+}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .board .col-h i{opacity:.9}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .board .col-b{
+  padding-top:10px;
+}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .board .ic{
+  border-radius:8px;border-color:var(--rule);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .board .ic:hover{
+  transform:translateY(-2px);
+  border-color:color-mix(in srgb,var(--accent-text) 38%,var(--rule));
+  box-shadow:0 10px 22px rgba(15,36,66,.1),inset 3px 0 0 var(--accent-text);
+}
+
+/* 清单表格：内容居中（外框已按需求去掉） */
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .tbl th,
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .tbl td{
+  text-align:center;vertical-align:middle;
+}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .tbl :is(th,td).r{text-align:right}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .tbl th button{justify-content:center}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .tbl thead th{
+  font:600 11px var(--sans);letter-spacing:.08em;color:var(--muted);
+  background:color-mix(in srgb,var(--bg) 45%,var(--paper,#fff));
+  border-bottom:2px solid color-mix(in srgb,var(--accent-text) 22%,var(--line));
+}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .tbl tbody td{border-bottom:1px solid var(--line)}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .tbl tbody tr:last-child td{border-bottom:0}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .tbl tbody tr{transition:background-color .14s ease}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .tbl tbody tr:hover td{
+  background:color-mix(in srgb,var(--accent-text) 4%,var(--paper,#fff));
+}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .tbl tbody tr.sel td{
+  background:color-mix(in srgb,var(--accent-text) 8%,var(--paper,#fff));
+}
+
+/* 分页 */
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .pager .pg button{
+  border-radius:8px;transition:background .15s ease,border-color .15s ease,color .15s ease;
+}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .pager .pg button:not([disabled]):not([aria-current]):hover{
+  border-color:color-mix(in srgb,var(--accent-text) 40%,var(--rule));color:var(--accent-text);
+}
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) :is(.board .ic,.fbar .seg button,.pager .pg button):focus-visible{
+  outline:2px solid var(--accent-text);outline-offset:2px;
+}
+@media(max-width:820px){
+  html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .head{padding:20px;gap:16px}
+  html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .fbar{margin:0 -14px 12px;border-radius:0;border-left-width:0;border-right-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) :is(.board .ic,.tbl tbody tr,.pager .pg button){transition:none}
+  html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .board .ic:hover{transform:none}
+}
+
+/* 看板：缩小列最小宽度，六个阶段列在常规宽度下可平铺整行，避免最后一列被裁成右侧竖条 */
+html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .board{
+  grid-auto-columns:minmax(220px,1fr);
 }
