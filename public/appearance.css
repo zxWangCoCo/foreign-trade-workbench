@@ -1088,6 +1088,20 @@ html[data-scheme] body main #live-tasks :is(.tk-col-h,.tk-cal-h) {
 html[data-scheme] body main #live-tasks .tk-col-b {padding-block-start:10px}
 html[data-scheme] body main #live-tasks .tk-cal-h h3 {font-family:Georgia,"Noto Serif SC",SimSun,serif}
 
+/* Month planner: quiet empty dates, visible scheduled work, distinct focus and drop states. */
+#live-tasks #tk-cal .tk-cal-h {background:linear-gradient(110deg,var(--paper),color-mix(in srgb,var(--accent-text) 8%,var(--paper)))}
+#live-tasks #tk-cal .tk-wd {padding-block:9px;text-align:center;font-weight:650;letter-spacing:.08em;background:var(--canvas);color:var(--quiet)}
+#live-tasks #tk-cal .tk-tray:not(.over) {background:var(--paper);border-bottom:1px dashed var(--rule)}
+#live-tasks #tk-cal .tk-day:has(.tk-ev):not(.over) {background:linear-gradient(155deg,color-mix(in srgb,var(--accent-text) 10%,var(--paper)),var(--paper) 85%)}
+#live-tasks #tk-cal .tk-day.today:not(.over) {box-shadow:inset 0 0 0 1px var(--accent-text)}
+#live-tasks #tk-cal .tk-day.today .tk-dn span {display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:8px;background:var(--action);color:white}
+#live-tasks #tk-cal .tk-ev {--event-tone:var(--accent-text);margin-block-end:5px;padding:5px 7px;border:1px solid color-mix(in srgb,var(--event-tone) 32%,var(--rule));border-inline-start:3px solid var(--event-tone);border-radius:7px;background:color-mix(in srgb,var(--event-tone) 8%,var(--paper));color:var(--text);font-weight:550}
+#live-tasks #tk-cal .tk-ev.hi {--event-tone:var(--negative)}
+#live-tasks #tk-cal .tk-ev.done {--event-tone:var(--quiet);color:var(--quiet)}
+#live-tasks #tk-cal .tk-ev:hover {background:color-mix(in srgb,var(--event-tone) 16%,var(--paper))}
+#live-tasks #tk-cal .tk-ev:focus-visible {outline:2px solid var(--event-tone);outline-offset:1px}
+#live-tasks #tk-cal .tk-agenda .tk-card {border-color:var(--rule);margin-block-start:8px}
+
 /* 看板：缩小列最小宽度，六个阶段列在常规宽度下可平铺整行，避免最后一列被裁成右侧竖条 */
 html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .board{
   grid-auto-columns:minmax(220px,1fr);
