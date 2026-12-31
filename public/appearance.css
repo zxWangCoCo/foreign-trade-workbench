@@ -1015,6 +1015,71 @@ html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) :is(.bo
   html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .board .ic:hover{transform:none}
 }
 
+/* Sales and task workspaces share the client dossier typography and paper treatment. */
+html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head {
+  border-radius:22px;
+  padding:clamp(16px,2vw,28px); gap:16px; flex-wrap:wrap;
+  border:1px solid var(--rule);
+  --banner-start:#fffdf8;--banner-end:#e4eff7;--banner-glow:#91cdd238;--banner-stripe:#2457800a;--banner-ring:#27678618;--banner-label:var(--action-deep);
+  display:flex;align-items:center;justify-content:space-between;
+  background:radial-gradient(circle at 89% -75px,transparent 0 195px,var(--banner-ring) 196px,transparent 197px),repeating-linear-gradient(115deg,transparent 0 8px,var(--banner-stripe) 8px 9px),radial-gradient(ellipse at 84% 0,var(--banner-glow),transparent 58%),linear-gradient(115deg,var(--banner-start),var(--banner-end));
+}
+html[data-scheme=dark] body main :is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head {
+  --banner-start:#0d1e32;--banner-end:#193d56;--banner-glow:#529dba50;--banner-stripe:#ffffff08;--banner-ring:#bfedef1c;--banner-label:#97dadb;
+}
+html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head h2 {
+  font-family:Georgia,"Noto Serif SC","Songti SC",SimSun,serif;font-size:clamp(24px,2vw,30px);color:var(--text);
+}
+html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head .eyebrow {
+  display:inline-flex;align-items:center;font:600 10.5px var(--num);letter-spacing:.18em;color:var(--banner-label);text-transform:uppercase;
+}
+html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .head .eyebrow::before {
+  content:"";display:inline-block;width:24px;margin-inline-end:9px;vertical-align:middle;border-top:1px solid currentColor;
+}
+html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders,#live-tasks) > .fbar {
+  margin-inline:0;border:1px solid var(--rule);border-radius:14px;background:var(--paper);padding:10px 12px;
+}
+html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders) :is(.sales-kpis,.funnel) {
+  gap:clamp(8px,1vw,14px);padding:0;border:0;background:transparent;box-shadow:none;overflow:visible;
+}
+html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders) :is(.sales-kpis > .kpi,.funnel > .fs) {
+  --metric-tone:var(--accent-text);position:relative;min-width:0;padding:19px 15px 13px;
+  border:1px solid var(--rule);border-radius:14px;background:var(--paper);box-shadow:0 3px 10px rgba(15,36,66,.07);
+}
+html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders) :is(.sales-kpis > .alert,.funnel > .fs.alert) {--metric-tone:var(--negative)}
+html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders) :is(.sales-kpis > .kpi,.funnel > .fs)::before {
+  content:"";position:absolute;inset:7px 14px auto;height:3px;background:none;border-block:1px solid color-mix(in srgb,var(--metric-tone) 32%,transparent);
+}
+html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders) :is(.sales-kpis > .kpi,.funnel > .fs)[aria-pressed=true] {
+  background:color-mix(in srgb,var(--accent-text) 6%,var(--paper));border-color:var(--accent-text);box-shadow:inset 3px 0 var(--accent-text);
+}
+html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders) .sales-kpis .k {
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders) .sales-kpis .k svg {color:var(--metric-tone);width:16px;height:16px;flex:none}
+html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders) .funnel > .fs[aria-pressed=true]::after {content:none}
+html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders) .funnel {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr))}
+html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders) :is(.sales-kpis,.funnel > .fs) .v {
+  font-size:clamp(22px,2vw,32px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;
+}
+html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders) .data-table :is(th,td) {
+  text-align:center;vertical-align:middle;
+}
+html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders) .data-table th button {justify-content:center}
+html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders) .data-table th {
+  border-bottom:2px solid color-mix(in srgb,var(--accent-text) 26%,var(--rule));
+}
+html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders) .data-table tr.sel td {
+  background:var(--wash);box-shadow:none;
+}
+html[data-scheme] body main :is(#live-sales-quotes,#live-sales-orders) .ccard,
+html[data-scheme] body main #live-tasks .tk-card {border:1px solid var(--rule)}
+html[data-scheme] body main #live-tasks :is(.tk-col-h,.tk-cal-h) {
+  border-bottom:1px solid color-mix(in srgb,var(--accent-text) 30%,var(--rule));
+}
+html[data-scheme] body main #live-tasks .tk-col-b {padding-block-start:10px}
+html[data-scheme] body main #live-tasks .tk-cal-h h3 {font-family:Georgia,"Noto Serif SC",SimSun,serif}
+
 /* 看板：缩小列最小宽度，六个阶段列在常规宽度下可平铺整行，避免最后一列被裁成右侧竖条 */
 html[data-scheme][data-theme-style] body .content main :is(#crm-enquiry) .board{
   grid-auto-columns:minmax(220px,1fr);

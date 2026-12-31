@@ -103,7 +103,7 @@ function summary(){
   ['balance','有款待收',balanceMissing?'待折算':'¥'+w(outstanding),'',R.filter(r=>filterMatch(r,'balance')).length+' 笔 · 各阶段未收金额',true],
   ['late','交期预警',R.filter(due).length,'笔','尚未发货且交期已逾期',true]
  ];
- $('#kpis').innerHTML=KP.map(([key,label,value,unit,desc,alert])=>'<button class="kpi'+(alert?' alert':'')+'" data-kpi="'+key+'" aria-pressed="'+(state.filter===key)+'"><span class="k">'+label+'</span><span class="v'+(alert&&Number(value)>0?' warn':'')+'">'+value+(unit?'<small>'+unit+'</small>':'')+'</span><span class="d">'+desc+'</span></button>').join('');
+ $('#kpis').innerHTML=KP.map(([key,label,value,unit,desc,alert])=>'<button class="kpi'+(alert?' alert':'')+'" data-kpi="'+key+'" aria-pressed="'+(state.filter===key)+'"><span class="k">'+label+ic(({draft:'pen',sent:'mail',exp:'cal',won:'check',deal:'target',paid:'coin',balance:'coin',late:'cal'})[key]||'file')+'</span><span class="v'+(alert&&Number(value)>0?' warn':'')+'">'+value+(unit?'<small>'+unit+'</small>':'')+'</span><span class="d">'+desc+'</span></button>').join('');
  $('#headSub').innerHTML=quotePage?(scopeOn?'符合筛选 <b>'+R.length+'</b> / '+A.length:'共 <b>'+R.length+'</b>')+' 份报价 · 记录金额合计 <b>'+w(R.reduce((n,q)=>n+(q.total||0),0))+'</b>（含多币种，未折算）· 已发出待回复 <b>'+R.filter(q=>q.status==='已发送').length+'</b> 份':(scopeOn?'符合筛选 <b>'+R.length+'</b> / '+A.length:'共 <b>'+R.length+'</b>')+' 笔订单 · 收到首笔款即统计待收尾款，可与履约阶段重叠';
  const colors=['#9aa0b2','#2f5bd3','#1b7a4b','#0b7480','#6a4bb8','#9aa0b2','#c9cdd8','#c0352b'];
  if(quotePage){
